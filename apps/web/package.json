@@ -3,6 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "sync-shared-types": "node scripts/sync-shared-types.cjs",
+    "prebuild": "npm run sync-shared-types",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",

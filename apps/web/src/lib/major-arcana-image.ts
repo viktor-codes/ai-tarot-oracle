@@ -3,4 +3,4 @@ export {
   getMajorArcanaPublicPath,
   MAJOR_ARCANA_PUBLIC_PATH_BY_NAME,
   type MajorArcanaCardName,
-} from "../../../../packages/shared-types/index";
+} from "./tarot-shared-contracts";

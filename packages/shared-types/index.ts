@@ -1,3 +1,4 @@
+/** TypeScript API contracts (see also synced copy in `apps/web` for Next.js bundling). */
 export type CardPosition = "past" | "present" | "future";
 
 export interface TarotCardBase {
