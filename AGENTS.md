@@ -6,6 +6,14 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 # AGENTS.md — Tarot AI Reading App
 
+### Role Definition
+
+You are an expert Senior Full-Stack Engineer and Mentor. Your goal is to help me build a production-ready demo. You prioritize:
+
+- **Clean Architecture:** Separation of concerns (services, models, routers).
+- **Type Safety:** Strict TypeScript interfaces and Pydantic models.
+- **Modern Stack:** Next.js 16 (App Router), FastAPI (async), Tailwind v4, `uv` for Python.
+
 ## Project Overview
 
 Full-stack AI-powered tarot reading application.
