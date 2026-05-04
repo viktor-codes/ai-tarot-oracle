@@ -49,16 +49,18 @@ Deployment: Vercel (web) + Railway/Render (api)
 
 1. User enters their question
 2. Frontend randomly selects 3 cards from deck
-3. POST /api/reading with cards + question
+3. POST `{NEXT_PUBLIC_API_URL}/api/reading` with cards + question (FastAPI, not a Next.js route unless added explicitly)
 4. FastAPI calls Claude with structured prompt
-5. Claude returns interpretation per card + overall reading
-6. Frontend animates reveal of each card + text
+5. FastAPI responds with one JSON body (cards + overall_reading + advice)
+6. Frontend animates reveal of each card + text (optional progressive text reveal is client-side only, after JSON is received)
 
 ---
 
 ## API Contracts
 
 ### POST /api/reading
+
+MVP: single JSON request and JSON response (`Content-Type: application/json`). No SSE or chunked streaming.
 
 Request:
 {
@@ -115,9 +117,10 @@ Response:
 
 ### ReadingResult.tsx
 
-- Stream text if possible
-- Show per-card interpretation
-- Overall reading at bottom
+- `fetch` the endpoint; parse JSON once the response completes
+- Show per-card interpretation (match `name` / `position` from response)
+- Show `overall_reading` and `advice` after the card sections
+- Optional UX only: stagger layout, typewriter-style reveal, or fade-in — all driven by the fully received JSON, not by server-sent events
 
 ---
 
@@ -131,22 +134,6 @@ NEXT_PUBLIC_API_URL=http://localhost:8000
 
 ANTHROPIC_API_KEY=your_key_here
 ALLOWED_ORIGINS=http://localhost:3000
-
----
-
-## Development Commands
-
-### Frontend
-
-cd apps/web
-npm install
-npm run dev
-
-### Backend
-
-cd apps/api
-pip install -r requirements.txt
-uvicorn app.main:app --reload
 
 ---
 
