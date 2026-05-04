@@ -102,19 +102,6 @@ export function ReadingFlow() {
 
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-8 px-4 py-10 sm:px-6">
-      <header className="text-center sm:text-left">
-        <p className="text-sm font-medium uppercase tracking-wider text-violet-700 dark:text-violet-400">
-          Таро · три карты
-        </p>
-        <h1 className="mt-2 text-3xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
-          Расклад на прошлое, настоящее и будущее
-        </h1>
-        <p className="mt-3 max-w-2xl text-pretty text-zinc-600 dark:text-zinc-400">
-          Карты подбирает сервер, толкование формирует модель на основе вашего
-          вопроса.
-        </p>
-      </header>
-
       {state.kind === "draw_error" ? (
         <ErrorBanner
           message={state.message}

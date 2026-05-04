@@ -13,7 +13,8 @@ export function DrawCardsSection({
 }: DrawCardsSectionProps) {
   return (
     <section
-      className="rounded-2xl border border-zinc-200 bg-white/80 p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/80"
+      id="tarot-start"
+      className="scroll-mt-6 rounded-2xl border border-zinc-200 bg-white/80 p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/80"
       aria-labelledby="draw-heading"
     >
       <h2
