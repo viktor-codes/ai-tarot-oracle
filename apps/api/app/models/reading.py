@@ -38,3 +38,13 @@ class ReadingResponse(BaseModel):
     cards: list[CardOut]
     overall_reading: str
     advice: str
+
+
+class DrawCardsResponse(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    cards: list[CardIn] = Field(
+        min_length=3,
+        max_length=3,
+        description="Three randomly drawn major arcana cards in spread order",
+    )

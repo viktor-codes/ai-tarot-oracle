@@ -1,8 +1,15 @@
-from app.models.reading import CardIn, CardOut, ReadingRequest, ReadingResponse
+from app.models.reading import (
+    CardIn,
+    CardOut,
+    DrawCardsResponse,
+    ReadingRequest,
+    ReadingResponse,
+)
 
 __all__ = [
     "CardIn",
     "CardOut",
+    "DrawCardsResponse",
     "ReadingRequest",
     "ReadingResponse",
 ]
