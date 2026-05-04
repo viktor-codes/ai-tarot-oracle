@@ -45,17 +45,6 @@ export function MarketHeroSection() {
             Карты не врут, врёшь только ты себе, когда говоришь, что не хочешь
             узнать судьбу. Позолоти ручку — узнай, что завтра принесёт!
           </p>
-          {/* <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
-            <a
-              href={`#${FLOW_START_ANCHOR}`}
-              className="inline-flex min-h-12 w-full max-w-xs items-center justify-center rounded-full bg-linear-to-r from-amber-400 via-amber-300 to-amber-500 px-6 text-center text-sm font-semibold text-amber-950 shadow-lg shadow-amber-900/30 ring-1 ring-amber-200/60 transition hover:from-amber-300 hover:via-amber-200 hover:to-amber-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-200 sm:w-auto sm:max-w-none sm:px-8 sm:text-base"
-            >
-              Позолотить ручку (Узнать судьбу)
-            </a>
-            <span className="text-xs text-amber-200/60 sm:text-sm">
-              Юмор — бесплатно. Расклад — по кнопке ниже.
-            </span>
-          </div> */}
         </div>
       </div>
     </section>
