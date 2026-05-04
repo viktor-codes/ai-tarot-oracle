@@ -24,11 +24,12 @@ export async function fetchJson<T>(
       },
     });
 
+    const text = await response.text();
+
     if (!response.ok) {
-      throw ApiUserError.fromHttpStatus(response.status);
+      throw ApiUserError.fromHttpResponse(response.status, text);
     }
 
-    const text = await response.text();
     try {
       return JSON.parse(text) as T;
     } catch {

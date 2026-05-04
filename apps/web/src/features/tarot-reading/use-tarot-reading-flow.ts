@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 import { ApiUserError, toApiUserError } from "@/src/lib/api-user-error";
 import { requestDraw, requestReading } from "@/src/lib/tarot-api";
@@ -9,8 +9,13 @@ export type TarotFlowState =
   | { kind: "drawing" }
   | { kind: "draw_error"; message: string }
   | { kind: "ready"; cards: ThreeCardSpread }
-  | { kind: "reading_loading"; cards: ThreeCardSpread }
-  | { kind: "reading_error"; message: string; cards: ThreeCardSpread }
+  | { kind: "reading_loading"; cards: ThreeCardSpread; question: string }
+  | {
+      kind: "reading_error";
+      message: string;
+      cards: ThreeCardSpread;
+      question: string;
+    }
   | { kind: "done"; cards: ThreeCardSpread; reading: ReadingResponse };
 
 function errorMessage(err: unknown): string {
@@ -22,6 +27,10 @@ function errorMessage(err: unknown): string {
 
 export function useTarotReadingFlow() {
   const [state, setState] = useState<TarotFlowState>({ kind: "idle" });
+  const stateRef = useRef(state);
+  useEffect(() => {
+    stateRef.current = state;
+  }, [state]);
 
   const startDraw = useCallback(async () => {
     setState({ kind: "drawing" });
@@ -35,7 +44,7 @@ export function useTarotReadingFlow() {
 
   const submitReading = useCallback(
     async (question: string, cards: ThreeCardSpread) => {
-      setState({ kind: "reading_loading", cards });
+      setState({ kind: "reading_loading", cards, question });
       try {
         const reading = await requestReading({ question, cards });
         setState({ kind: "done", cards, reading });
@@ -44,15 +53,36 @@ export function useTarotReadingFlow() {
           kind: "reading_error",
           message: errorMessage(err),
           cards,
+          question,
         });
       }
     },
     [],
   );
 
+  const retryReading = useCallback(async () => {
+    const current = stateRef.current;
+    if (current.kind !== "reading_error") {
+      return;
+    }
+    const { cards, question } = current;
+    setState({ kind: "reading_loading", cards, question });
+    try {
+      const reading = await requestReading({ question, cards });
+      setState({ kind: "done", cards, reading });
+    } catch (err) {
+      setState({
+        kind: "reading_error",
+        message: errorMessage(err),
+        cards,
+        question,
+      });
+    }
+  }, []);
+
   const reset = useCallback(() => {
     setState({ kind: "idle" });
   }, []);
 
-  return { state, startDraw, submitReading, reset };
+  return { state, startDraw, submitReading, retryReading, reset };
 }

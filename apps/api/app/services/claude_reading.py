@@ -53,20 +53,28 @@ async def generate_reading(question: str, cards: list[CardIn]) -> ReadingRespons
         )
     except RateLimitError as exc:
         logger.warning("Claude rate limit: %s", exc)
-        raise ReadingGenerationError("Rate limited by the model provider") from exc
+        raise ReadingGenerationError(
+            "Слишком много запросов к модели. Подождите немного и попробуйте снова.",
+        ) from exc
     except APIError as exc:
         logger.exception("Claude API error")
-        raise ReadingGenerationError("Model request failed") from exc
+        raise ReadingGenerationError(
+            "Не удалось получить ответ от модели. Попробуйте позже.",
+        ) from exc
 
     raw = _strip_optional_code_fence(_extract_text_content(message.content))
     try:
         data = json.loads(raw)
     except json.JSONDecodeError as exc:
         logger.exception("Invalid JSON from model: %s", raw[:500])
-        raise ReadingGenerationError("Model returned invalid JSON") from exc
+        raise ReadingGenerationError(
+            "Модель вернула ответ в неверном формате. Попробуйте ещё раз.",
+        ) from exc
 
     try:
         return ReadingResponse.model_validate(data)
     except Exception as exc:
         logger.exception("Reading JSON did not match schema")
-        raise ReadingGenerationError("Model output did not match expected shape") from exc
+        raise ReadingGenerationError(
+            "Ответ модели не удалось разобрать. Попробуйте ещё раз.",
+        ) from exc

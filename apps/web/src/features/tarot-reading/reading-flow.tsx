@@ -28,24 +28,42 @@ function SpreadSkeleton() {
 function ErrorBanner({
   message,
   onRetry,
+  onReset,
 }: {
   message: string;
   onRetry?: () => void;
+  onReset?: () => void;
 }) {
+  const hasActions = onRetry != null || onReset != null;
   return (
     <div
       className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-900 dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-100"
       role="alert"
     >
       <p>{message}</p>
-      {onRetry != null ? (
-        <button
-          type="button"
-          onClick={onRetry}
-          className="mt-3 inline-flex min-h-10 items-center rounded-lg border border-red-300 px-3 text-sm font-medium text-red-900 hover:bg-red-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-red-500 dark:border-red-700 dark:text-red-50 dark:hover:bg-red-900/40"
-        >
-          Повторить
-        </button>
+      {hasActions === true ? (
+        <div className="mt-3 flex flex-wrap gap-2">
+          {onRetry != null ? (
+            <button
+              type="button"
+              onClick={() => {
+                void onRetry();
+              }}
+              className="inline-flex min-h-10 items-center rounded-lg border border-red-300 bg-red-100/80 px-3 text-sm font-medium text-red-900 hover:bg-red-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500 dark:border-red-700 dark:bg-red-900/30 dark:text-red-50 dark:hover:bg-red-900/50"
+            >
+              Повторить
+            </button>
+          ) : null}
+          {onReset != null ? (
+            <button
+              type="button"
+              onClick={onReset}
+              className="inline-flex min-h-10 items-center rounded-lg border border-red-200 bg-transparent px-3 text-sm font-medium text-red-900 hover:bg-red-100/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500 dark:border-red-800 dark:text-red-100 dark:hover:bg-red-900/30"
+            >
+              Сброс
+            </button>
+          ) : null}
+        </div>
       ) : null}
     </div>
   );
@@ -64,7 +82,8 @@ function getSpreadCards(flow: TarotFlowState): ThreeCardSpread | null {
 }
 
 export function ReadingFlow() {
-  const { state, startDraw, submitReading, reset } = useTarotReadingFlow();
+  const { state, startDraw, submitReading, retryReading, reset } =
+    useTarotReadingFlow();
 
   const spreadCards = getSpreadCards(state);
 
@@ -97,11 +116,19 @@ export function ReadingFlow() {
       </header>
 
       {state.kind === "draw_error" ? (
-        <ErrorBanner message={state.message} onRetry={startDraw} />
+        <ErrorBanner
+          message={state.message}
+          onRetry={startDraw}
+          onReset={reset}
+        />
       ) : null}
 
       {state.kind === "reading_error" ? (
-        <ErrorBanner message={state.message} />
+        <ErrorBanner
+          message={state.message}
+          onRetry={retryReading}
+          onReset={reset}
+        />
       ) : null}
 
       <DrawCardsSection

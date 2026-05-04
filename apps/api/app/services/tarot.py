@@ -43,11 +43,11 @@ def assert_valid_three_card_spread(cards: list[CardIn]) -> None:
     """Ensure the spread uses past, present, and future exactly once."""
 
     if len(cards) != 3:
-        msg = "Expected exactly three cards"
+        msg = "Нужно ровно три карты."
         raise ValueError(msg)
     positions = {c.position for c in cards}
     if positions != _EXPECTED_POSITIONS:
-        msg = "Cards must include past, present, and future exactly once each"
+        msg = "В раскладе должны быть позиции прошлое, настоящее и будущее — по одной карте на каждую."
         raise ValueError(msg)
 
 
